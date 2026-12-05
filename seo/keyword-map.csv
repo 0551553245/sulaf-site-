@@ -1,1 +1,22 @@
 keyword,language,intent,role,current_page,proposed_page,source,date,notes
+كمبوتشا,ar,Commercial/Informational mix,main,/,/,Google autocomplete + SERP SA,2026-12-05,head term; SERP mixes stores (Green Spot، بروبا، الطالبية، الدانوب) and info (ويكيبيديا)
+كمبوتشا السعودية / كمبوتشا سعودي,ar,Commercial,main,/,/,autocomplete SA,2026-12-05,brand promise matches («كمبوتشا سعودية»)
+kombucha saudi arabia,en,Commercial,main,/?lang=en,/en (future),autocomplete + SERP SA,2026-12-05,local pack shows Lava of Kombucha + KOLD; needs English URL (backlog B1)
+شراء كمبوتشا / سعر كمبوتشا / كمبوتشا توصيل,ar,Transactional,secondary,/,/,autocomplete + SERP SA,2026-12-05,SERP = delivery apps + marketplaces; SULAV has price + delivery to all cities
+كمبوتشا جدة,ar,Transactional local,main,/,Google Business Profile + / (delivery section),autocomplete (#1 suggestion) + SERP SA,2026-12-05,SERP weak: Instagram accounts + HungerStation; map pack likely; no city doorway pages
+كمبوتشا الرياض / افضل كمبوتشا في الرياض,ar,Transactional local,secondary,/,/ (delivery section),autocomplete + SERP SA,2026-12-05,Proba ranks #1 (local brewery)
+كمبوتشا الخبر / مكة / تبوك,ar,Transactional local,secondary,/,/ (delivery section),autocomplete SA,2026-12-05,cover via «التوصيل لجميع مدن المملكة» not separate pages
+كمبوتشا عنب,ar,Transactional,main,/,/kombucha/grape (proposed),autocomplete SA,2026-12-05,flavor page candidate
+كمبوتشا زنجبيل / كمبوتشا زنجبيل وليمون,ar,Transactional,main,/,/kombucha/lemon-ginger + /kombucha/grape-ginger (proposed),autocomplete SA,2026-12-05,"«كمبوتشا زنجبيل وليمون» is an exact Google suggestion = SULAV flavor"
+كمبوتشا اناناس,ar,Transactional,secondary,/,/kombucha/pineapple (proposed),seed (no suggestion),2026-12-05,low/unknown demand
+كمبوتشا خوخ / تفاح / توت,ar,Transactional,watch,-,seasonal flavors when available,autocomplete SA,2026-12-05,"suggested by Google; SULAV seasonal flavors rotate — use only when on sale"
+هل الكمبوتشا فيها كحول / مسكر,ar,Informational (pre-purchase),main,-,/faq (proposed),autocomplete + SERP SA,2026-12-05,SERP = fatwa sites + YouTube; SULAV may state «خالية من الكحول» only; any % needs owner proof
+كمبوتشا حلال / هل الكمبوتشا حرام,ar,Informational (pre-purchase),secondary,-,/faq (proposed),autocomplete (#2 suggestion) + SERP SA,2026-12-05,"Do NOT claim «حلال» or give a ruling without certification/owner approval; answer with the non-alcoholic fact + link to official sources"
+هل الكمبوتشا فيها كافيين,ar,Informational,secondary,-,/faq,autocomplete SA,2026-12-05,needs owner fact
+كمبوتشا بدون سكر,ar,Commercial,watch,-,-,autocomplete SA,2026-12-05,only if a no-sugar product exists — currently غير متاح
+كمبوتشا وش هي / ماهو / اصله / من وين,ar,Informational,main,-,article «ما هي الكمبوتشا» (proposed),autocomplete SA,2026-12-05,education topic; links to flavors
+كمبوتشا مكونات,ar,Informational,secondary,-,/faq + product pages,autocomplete SA,2026-12-05,use approved process copy (شاي، سكوبي/مزرعة، فاكهة)
+كمبوتشا فوائد,ar,Informational,watch,-,article (sourced only),autocomplete + SERP SA,2026-12-05,"health claims not allowed on product pages; article only with medical sources + owner OK"
+كمبوتشا جملة / للمقاهي / white label,ar/en,Commercial B2B,main,/ (footer line),/business (proposed),Proba nav + profile,2026-12-05,"SULAV offers B2B/white label (owner confirmed)"
+سلاف كمبوتشا / sulav,ar/en,Navigational,brand,/,/,SERP SA,2026-12-05,sulav.co already #1 (indexed); snippet still shows old title — will refresh
+سكوبي كمبوتشا,ar,Transactional,exclude,-,-,autocomplete SA,2026-12-05,SULAV doesn't sell SCOBY
