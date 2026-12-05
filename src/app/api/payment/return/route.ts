@@ -67,7 +67,11 @@ export async function GET(req: Request) {
     : "مرحباً سُلاف، واجهتني مشكلة في الدفع.";
   const wa = `https://wa.me/${WHATSAPP}?text=${encodeURIComponent(waText)}`;
 
-  const html = `<!doctype html><html lang="${en ? "en" : "ar"}" dir="${en ? "ltr" : "rtl"}"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex"><title>${esc(T.title)} | Sulav</title><link rel="icon" href="/favicon.ico">
+  const gaTag = paid
+    ? `<script async src="https://www.googletagmanager.com/gtag/js?id=G-0BRR0HJHDR"></script><script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments);}gtag('js',new Date());gtag('config','G-0BRR0HJHDR');(function(){var id=${JSON.stringify(String(m.order_ref || inv?.id || "")).replace(/</g, "\\u003c")};try{if(!id||sessionStorage.getItem('ga_p_'+id))return;sessionStorage.setItem('ga_p_'+id,'1')}catch(e){}gtag('event','purchase',{transaction_id:id,value:${Number(((inv?.amount ?? 0) / 100).toFixed(2))},currency:'SAR'})})();</script>`
+    : "";
+
+  const html = `<!doctype html><html lang="${en ? "en" : "ar"}" dir="${en ? "ltr" : "rtl"}"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex"><title>${esc(T.title)} | Sulav</title><link rel="icon" href="/favicon.ico">${gaTag}
 <style>
 @font-face{font-family:"Muna";src:url(/store/a-b7ac5f956a.woff2) format("woff2");font-weight:400}
 @font-face{font-family:"Muna";src:url(/store/a-9c09b2f0d5.woff2) format("woff2");font-weight:900}

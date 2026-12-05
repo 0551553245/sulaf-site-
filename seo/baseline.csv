@@ -1,0 +1,8 @@
+date,metric,value,source,period,notes
+2026-12-05,GSC clicks,غير متاح,Search Console,-,property verified 2026-12-05; no data yet
+2026-12-05,GSC indexed pages,غير متاح,Search Console,-,sitemap submitted 2026-12-05 (2 URLs)
+2026-12-05,GA4 sessions,غير متاح,GA4 properties/567482853,-,tag live 2026-12-05
+2026-12-05,Lighthouse mobile performance (lab local),57,Lighthouse 12 local build,-,before lazy-loading; LCP 5.3s TBT 1110ms
+2026-12-05,Lighthouse mobile performance (lab local),95,Lighthouse 12 local build,-,after lazy-loading (preview); LCP 2.7s; confirm with PageSpeed on live
+2026-12-05,Lighthouse SEO / Accessibility / Best practices (lab),100 / 95 / 96,Lighthouse 12 local build,-,
+2026-12-05,Page weight first load (lab),8.0 MB,Lighthouse,-,7.3 MB is the hero video (must stay unchanged)

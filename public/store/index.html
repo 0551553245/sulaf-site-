@@ -1,6 +1,6 @@
 <!doctype html><html lang="ar" dir="rtl"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <title>كمبوتشا سُلاف | كمبوتشا سعودية خالية من الكحول</title>
-<meta name="description" content="كمبوتشا سُلاف: كمبوتشا سعودية خالية من الكحول بأربع نكهات (عنب، عنب وزنجبيل، أناناس، ليمون وزنجبيل) في قوارير 250 و330 مل. اطلب أونلاين مع التوصيل لجميع مدن المملكة.">
+<meta name="description" content="كمبوتشا سُلاف السعودية الخالية من الكحول بأربع نكهات: عنب، عنب وزنجبيل، أناناس، ليمون وزنجبيل. قوارير 250 و330 مل، والتوصيل لجميع مدن المملكة.">
 <link rel="canonical" href="https://www.sulav.co/">
 <meta property="og:site_name" content="سُلاف"><meta property="og:locale" content="ar_SA"><meta property="og:locale:alternate" content="en_US">
 <meta property="og:title" content="كمبوتشا سُلاف | كمبوتشا سعودية"><meta property="og:description" content="أربع نكهات، وتوصيل لجميع مدن المملكة. اطلب أونلاين من sulav.co">
@@ -265,7 +265,7 @@ html[dir="ltr"] .drawer{transform:translateX(102%)}
         <div class="size"><span class="lbl" data-t="size">الحجم</span><div class="size-t" id="sizeT"><button type="button" data-s="250"><span class="mono">250</span> <span data-t="ml">مل</span></button><button type="button" data-s="330" class="on"><span class="mono">330</span> <span data-t="ml">مل</span></button></div></div>
       </div>
       <div class="stage" id="stage">
-        <img class="bg" src="/store/a-4eb6cfe0bb.webp" alt="">
+        <img class="bg" src="/store/a-4eb6cfe0bb.webp" alt="" loading="lazy" decoding="async">
         <div class="row" id="row"></div>
       </div>
       <div class="labels" id="labels"></div>
@@ -419,7 +419,7 @@ if(lang==='en')$('#intro .name').textContent='SULAV';
 
 /* ---------- shop ---------- */
 function renderShop(){
-  $('#row').innerHTML=F.map((f,i)=>`<button class="bt ${size===250?'size250':''}" type="button" data-i="${i}" aria-label="${t('add')}: ${f[lang]}"><img src="${src(f.k)}" alt="Sulav kombucha ${f.en}" draggable="false"><span class="badge" data-b="${f.k}"></span></button>`).join('');
+  $('#row').innerHTML=F.map((f,i)=>`<button class="bt ${size===250?'size250':''}" type="button" data-i="${i}" aria-label="${t('add')}: ${f[lang]}"><img src="${src(f.k)}" alt="${lang==='ar'?'كمبوتشا سُلاف '+f.ar:'SULAV kombucha '+f.en}" draggable="false" loading="lazy" decoding="async"><span class="badge" data-b="${f.k}"></span></button>`).join('');
   $('#labels').innerHTML=F.map((f,i)=>`<div class="lab"><b>${f[lang]}</b><small>${lang==='ar'?f.tar:f.ten}</small><span class="pr"><span class="mono">${PRICE[size]}</span> ${t('sar')}</span><button class="add" type="button" data-i="${i}">${t('add')}</button></div>`).join('');
   badges()}
 function badges(){F.forEach(f=>{const n=cart[f.k+'|'+size]||0;const b=$(`.badge[data-b="${f.k}"]`);if(b){b.textContent=n;b.classList.toggle('on',n>0)}})}
@@ -429,14 +429,16 @@ $('#row').addEventListener('click',e=>{const b=e.target.closest('.bt');if(b)add(
 $('#labels').addEventListener('click',e=>{const b=e.target.closest('.add');if(b)add(+b.dataset.i,$(`.bt[data-i="${b.dataset.i}"]`),b)});
 
 /* ---------- cart ---------- */
+const ga=(n,p)=>{try{if(window.gtag)gtag('event',n,Object.assign({currency:'SAR'},p))}catch(e){}};
+const gaItems=l=>l.map(i=>({item_id:i.f.k+'-'+i.s,item_name:i.f.en,item_variant:i.s+'ml',item_brand:'SULAV',price:PRICE[i.s],quantity:i.n}));
 const items=()=>Object.entries(cart).filter(([,n])=>n>0).map(([k,n])=>{const [fk,s]=k.split('|');return {k,f:F.find(x=>x.k===fk),s:+s,n}});
 const sum=()=>items().reduce((a,i)=>a+i.n*PRICE[i.s],0);
 const SHIP=35,FREE_AT=100;const ship=s=>s>=FREE_AT?0:SHIP;
 function renderCart(){const its=items();$('#cartN').textContent=its.reduce((a,i)=>a+i.n,0);const s0=sum(),sh=ship(s0);$('#dTot').textContent=s0;$('#sSub').textContent=s0;$('#sShip').textContent=sh?sh:t('free');$('#sTot').textContent=s0+(its.length?sh:0);$('#sFree').textContent=!its.length?'':sh?t('freeLeft')(FREE_AT-s0):t('freeOk');
-  $('#dBody').innerHTML=its.length?its.map(i=>`<div class="line"><img src="${src(i.f.k)}" alt=""><div><b>${i.f[lang]}</b><small><span class="mono">${i.s}</span> ${t('ml')} · <span class="mono">${PRICE[i.s]}</span> ${t('sar')}</small></div><div class="q"><button type="button" data-k="${i.k}" data-d="-1" aria-label="−">−</button><output>${i.n}</output><button type="button" data-k="${i.k}" data-d="1" aria-label="+">+</button></div></div>`).join(''):`<p class="empty">${t('empty')}</p>`;
+  $('#dBody').innerHTML=its.length?its.map(i=>`<div class="line"><img src="${src(i.f.k)}" alt="${i.f[lang]}" loading="lazy" decoding="async"><div><b>${i.f[lang]}</b><small><span class="mono">${i.s}</span> ${t('ml')} · <span class="mono">${PRICE[i.s]}</span> ${t('sar')}</small></div><div class="q"><button type="button" data-k="${i.k}" data-d="-1" aria-label="−">−</button><output>${i.n}</output><button type="button" data-k="${i.k}" data-d="1" aria-label="+">+</button></div></div>`).join(''):`<p class="empty">${t('empty')}</p>`;
   $('#sLines').innerHTML=its.map(i=>`<div class="s-line"><span>${i.f[lang]} · <span class="mono">${i.s}</span> ${t('ml')} × <span class="mono">${i.n}</span></span><span class="mono">${i.n*PRICE[i.s]}</span></div>`).join('');badges()}
 $('#dBody').addEventListener('click',e=>{const b=e.target.closest('button[data-k]');if(!b)return;cart[b.dataset.k]=Math.max(0,(cart[b.dataset.k]||0)+ +b.dataset.d);renderCart()});
-function add(i,bt,lbtn){const f=F[i],k=f.k+'|'+size;cart[k]=(cart[k]||0)+1;renderCart();
+function add(i,bt,lbtn){const f=F[i],k=f.k+'|'+size;cart[k]=(cart[k]||0)+1;renderCart();ga('add_to_cart',{value:PRICE[size],items:[{item_id:f.k+'-'+size,item_name:f.en,item_variant:size+'ml',item_brand:'SULAV',price:PRICE[size],quantity:1}]});
   if(lbtn){lbtn.textContent=t('added');setTimeout(()=>lbtn.textContent=t('add'),1200)}
   if(!G||!bt)return;const im=bt.querySelector('img'),r=im.getBoundingClientRect(),c=$('#cartBtn').getBoundingClientRect();
   const fl=document.createElement('img');fl.src=im.src;fl.className='flyer';Object.assign(fl.style,{left:r.left+'px',top:r.top+'px',height:r.height+'px'});document.body.appendChild(fl);
@@ -450,7 +452,7 @@ const lock=on=>{if(lenis){on?lenis.stop():lenis.start()}document.body.style.over
 const show=(el,on)=>{el.classList.toggle('on',on);el.setAttribute('aria-hidden',!on)};
 const closeD=()=>{show($('#drawer'),false);$('#scrim').classList.remove('on');if(!$('#co').classList.contains('on'))lock(false)};
 $('#cartBtn').onclick=()=>{show($('#drawer'),true);$('#scrim').classList.add('on');lock(true)};$('#dX').onclick=closeD;$('#scrim').onclick=closeD;
-$('#toCo').onclick=()=>{if(!items().length)return;closeD();$('#coForm').hidden=false;$('#done').hidden=true;show($('#co'),true);lock(true);$('#co').scrollTop=0};
+$('#toCo').onclick=()=>{if(!items().length)return;ga('begin_checkout',{value:sum(),items:gaItems(items())});closeD();$('#coForm').hidden=false;$('#done').hidden=true;show($('#co'),true);lock(true);$('#co').scrollTop=0};
 $('#coX').onclick=()=>{show($('#co'),false);lock(false)};
 /* ---------- customer account (Supabase Auth) ---------- */
 const SB_URL='https://xuyhfwtqvolykgyyueve.supabase.co',SB_KEY='eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6Inh1eWhmd3Rxdm9seWtneXl1ZXZlIiwicm9sZSI6ImFub24iLCJpYXQiOjE3OTU0MDYxMjUsImV4cCI6MjExMDk4MjEyNX0.p19HRgEpm_08Yvx2V09qYYwkvv7NajGSEg5SbR1Q5jY';
@@ -504,10 +506,10 @@ $('#place').onclick=async()=>{const n=$('#f-name').value.trim(),p=$('#f-phone').
   const pd=p.replace(/[^0-9]/g,'').replace(/^966/,'0');if(!/^05[0-9]{8}$/.test(pd)){$('#err').textContent=t('phoneErr');$('#f-phone').focus();return}
   $('#err').textContent='';const btn=$('#place');btn.disabled=true;const lbl=btn.textContent;btn.textContent=t('going');
   try{const tok=window.sulavToken?await window.sulavToken():null;const r=await fetch('/api/checkout',{method:'POST',headers:Object.assign({'Content-Type':'application/json'},tok?{Authorization:'Bearer '+tok}:{}),body:JSON.stringify({lang,items:items().map(i=>({f:i.f.k,s:i.s,n:i.n})),name:n,phone:pd,city:$('#f-city').value,district:$('#f-dist').value.trim(),address:a,location:loc,note:$('#f-note').value.trim(),pay:$('input[name=pay]:checked').value})});
-    const d=await r.json().catch(()=>({}));if(d.whatsapp){const s0=d.subtotal,sh=d.shipping,ml=lang==='ar'?'مل':'ml',cur=lang==='ar'?'ر.س':'SAR';
+    const d=await r.json().catch(()=>({}));if(d.whatsapp){ga('generate_lead',{value:d.total,lead_source:'whatsapp_checkout',transaction_id:d.ref});const s0=d.subtotal,sh=d.shipping,ml=lang==='ar'?'مل':'ml',cur=lang==='ar'?'ر.س':'SAR';
       const lines=[t('msg')+' '+d.ref,...items().map(i=>`• ${i.f[lang]} ${i.s}${ml} × ${i.n}`),`${t('sub')}: ${s0} ${cur}`,`${t('ship')}: ${sh?sh+' '+cur:t('free')}`,`${t('total')}: ${d.total} ${cur}`,'',n,pd,[$('#f-city').value,$('#f-dist').value.trim(),a].filter(Boolean).join('، '),loc,$('#f-note').value.trim()].filter(x=>x!==undefined&&x!==null);
       location.href='https://wa.me/966552228689?text='+encodeURIComponent(lines.join('\n').replace(/\n{3,}/g,'\n\n').trim());return}
-    if(!r.ok||!d.url)throw new Error(d.error||'x');location.href=d.url}
+    if(!r.ok||!d.url)throw new Error(d.error||'x');ga('add_payment_info',{value:sum(),items:gaItems(items())});location.href=d.url}
   catch(e){$('#err').textContent=t('payErr');btn.disabled=false;btn.textContent=lbl}};
 $$('a[href^="#"]').forEach(a=>a.addEventListener('click',e=>{const el=$(a.getAttribute('href'));if(!el)return;e.preventDefault();lenis?lenis.scrollTo(el,{duration:1.8}):el.scrollIntoView({behavior:'smooth'})}));
 

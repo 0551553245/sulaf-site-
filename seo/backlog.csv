@@ -1,0 +1,10 @@
+id,url,issue,evidence,priority,impact,confidence,effort,risk,owner,status,depends_on,review_date
+B1,/,English version not indexable separately,"?lang=en serves same Arabic HTML (lang=ar), switch is client-side; no hreflang",Medium,Medium,High,Medium,Medium,owner approval (template/URL change),proposed,keyword data on English demand,2027-01-05
+B2,/,H1 is only the brand name «سُلاف»,"H1 text = سُلاف; main keyword كمبوتشا not in H1",Medium,Medium,Medium,Low,Low (visible copy),owner approval (copy/design),proposed,,2026-12-12
+B3,/,Hero video 7.3 MB preload=auto,Lighthouse total weight 8.0 MB,Medium,Medium,High,Medium,High (owner wants video unchanged),owner decision,proposed — do not touch without OK,,2027-01-05
+B4,/,LCP element is the animated intro H1,"LCP element = h1.name with blur-in animation",Low,Medium,Medium,Medium,Medium (design),owner approval,watch field data first,real-user data (CrUX),2027-01-05
+B5,/,No dedicated flavor pages,All 4 flavors only on home page; one URL for every product query,High,High,Medium,High,Medium,owner approval (new URLs),proposed,keyword research,2026-12-12
+B6,-,Merchant Center not set up,No account,High,High,High,Low,Low,owner,proposed,,2026-12-12
+B7,/,Verify purchase event on first real paid order,Moyasar not live yet (WhatsApp checkout),High,High,High,Low,Low,Claude,waiting,Moyasar key,
+B8,/policies,Two H1 (Arabic + English sections),"policies.html H1 x2",Low,Low,High,Low,Low,Claude,accepted as bilingual — no change,,
+B9,-,PageSpeed on live (field + lab),PSI API daily quota exceeded on 2026-12-05,Medium,-,-,Low,None,Claude,to do after publish,publish,2026-12-06
