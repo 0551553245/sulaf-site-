@@ -6,7 +6,7 @@ Document version: 0.2 (draft, 2026-12-06) — facts confirmed by the owner; sect
 - One line: SULAV is a kombucha brand from Saudi Arabia, brewed slowly from tea and fruit, sold online at sulav.co.
 - Category (how people search): كمبوتشا / kombucha.
 - Type: direct-to-consumer e-commerce + B2B / white-label orders.
-- Range: عنب، عنب وزنجبيل، أناناس، ليمون وزنجبيل; flavors rotate with the seasons.
+- Range: عنب، عنب وزنجبيل، أناناس; flavors rotate with the seasons. ليمون وزنجبيل was cancelled by the owner (2026-12-06): never show it in images or posts. (The website still lists it until the owner asks to update the site.)
 - Sizes and prices: 250 ml 12 SAR, 330 ml 19 SAR. Shipping 35 SAR, free from 100 SAR, all Saudi cities. Online payment. No returns.
 - Contact: sulav.co · WhatsApp +966 55 222 8689 · Instagram @getsulav · info@sulav.co.
 
@@ -35,5 +35,6 @@ Document version: 0.2 (draft, 2026-12-06) — facts confirmed by the owner; sect
 - Formal Arabic (فصحى) for documents; light, natural Arabic for social.
 
 ## Changelog
+- 0.3 2026-12-06 — owner cancelled Lemon & Ginger; exclude from all visuals.
 - 0.2 2026-12-06 — owner: B2B is the main focus; no family/home lifestyle imagery.
 - 0.1 2026-12-06 — first draft from store profile, keyword research and owner feedback.
