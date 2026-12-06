@@ -1,6 +1,6 @@
 # Product Marketing Context — SULAV (سُلاف)
 
-Document version: 0.1 (draft, 2026-12-06) — facts confirmed by the owner; sections marked [TBD] need his input. Never fill a [TBD] with invented facts.
+Document version: 0.2 (draft, 2026-12-06) — facts confirmed by the owner; sections marked [TBD] need his input. Never fill a [TBD] with invented facts.
 
 ## 1. Product overview
 - One line: SULAV is a kombucha brand from Saudi Arabia, brewed slowly from tea and fruit, sold online at sulav.co.
@@ -10,8 +10,10 @@ Document version: 0.1 (draft, 2026-12-06) — facts confirmed by the owner; sect
 - Sizes and prices: 250 ml 12 SAR, 330 ml 19 SAR. Shipping 35 SAR, free from 100 SAR, all Saudi cities. Online payment. No returns.
 - Contact: sulav.co · WhatsApp +966 55 222 8689 · Instagram @getsulav · info@sulav.co.
 
-## 2. Target audience [TBD — confirm]
-- Working hypothesis: adults in Jeddah/Riyadh/Eastern Province who buy better-for-you drinks; cafés, hotels and event caterers for B2B.
+## 2. Target audience (owner, 2026-12-06)
+- Primary focus is B2B: cafés, restaurants, hotels, event organizers and caterers, and private-label (white label) clients. B2C online sales on sulav.co are secondary.
+- Decision makers: café/restaurant owners, F&B and procurement managers, event planners. They contact via WhatsApp or info@sulav.co.
+- Social visuals: product alone or in a business setting (café counter, display fridge, restaurant table, hotel minibar). No family gatherings, majlis or home lifestyle scenes; no people except a single hand when needed.
 
 ## 4. Problems / doubts seen in search (Google SA, 2026-12-05)
 - Is kombucha halal / does it contain alcohol? What is it? Where to buy it in my city? Delivery?
@@ -33,4 +35,5 @@ Document version: 0.1 (draft, 2026-12-06) — facts confirmed by the owner; sect
 - Formal Arabic (فصحى) for documents; light, natural Arabic for social.
 
 ## Changelog
+- 0.2 2026-12-06 — owner: B2B is the main focus; no family/home lifestyle imagery.
 - 0.1 2026-12-06 — first draft from store profile, keyword research and owner feedback.
