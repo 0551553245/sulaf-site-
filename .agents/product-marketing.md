@@ -7,7 +7,7 @@ Document version: 0.2 (draft, 2026-12-06) — facts confirmed by the owner; sect
 - Category (how people search): كمبوتشا / kombucha.
 - Type: direct-to-consumer e-commerce + B2B / white-label orders.
 - Range: عنب، عنب وزنجبيل، أناناس; flavors rotate with the seasons. ليمون وزنجبيل was cancelled by the owner (2026-12-06): never show it in images or posts. (The website still lists it until the owner asks to update the site.)
-- Sizes and prices: 250 ml 12 SAR, 330 ml 23 SAR. Shipping 35 SAR, free from 100 SAR, all Saudi cities. Online payment. No returns.
+- Sizes and prices: 250 ml 14 SAR, 330 ml 23 SAR. Shipping 35 SAR, free from 100 SAR, all Saudi cities. Online payment. No returns.
 - Contact: sulav.co · WhatsApp +966 55 222 8689 · Instagram @getsulav · info@sulav.co.
 
 ## 2. Target audience (owner, 2026-12-06)

@@ -1,7 +1,7 @@
 import { createHmac, timingSafeEqual } from "node:crypto";
 
 // Single source of truth for prices. The browser's numbers are never trusted.
-export const PRICES: Record<number, number> = { 250: 12, 330: 23 };
+export const PRICES: Record<number, number> = { 250: 14, 330: 23 };
 export const SHIPPING_FEE = 35;
 export const FREE_SHIPPING_FROM = 100;
 
