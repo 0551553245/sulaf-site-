@@ -7,7 +7,7 @@ Only facts here (or newly confirmed by the owner) may appear in titles, descript
 - Product: kombucha only — non-alcoholic, fermented from tea, flavored with fruit, natural ingredients. Label tagline: «حيّة بطبيعتها».
 - Market: Saudi Arabia. Delivery to all Saudi cities. Shipping 35 SAR, free from 100 SAR. No returns. Payment on the site (online; WhatsApp fallback while the gateway is pending).
 - Flavors on the store: عنب (Grapes), عنب وزنجبيل (Grapes & Ginger), أناناس (Pineapple), ليمون وزنجبيل (Lemon & Ginger). Flavors rotate with the seasons.
-- Sizes and prices: 250 ml = 12 SAR, 330 ml = 19 SAR.
+- Sizes and prices: 250 ml = 12 SAR, 330 ml = 23 SAR.
 - Contact: info@sulav.co, WhatsApp 966552228689. CR 7002315484, VAT 310173271100003.
 - B2B / white label: commercial orders by message («للطلبات التجارية، راسلنا»).
 - NOT allowed (unconfirmed): health benefits, probiotic counts, sugar/calorie numbers, SFDA/halal certificates, awards, reviews, customer counts.
@@ -15,7 +15,7 @@ Only facts here (or newly confirmed by the owner) may appear in titles, descript
 ## Site
 - Pages: `/` (Arabic default, RTL; English via `?lang=en`, `/en` redirects there), `/policies`. `/admin` and `/api/` are private (disallowed in robots.txt). There are no separate product URLs yet — flavors live on the home page.
 - Stack: Next.js on Vercel. The storefront is a static file `public/store/index.html` served at `/`; policies at `public/store/policies.html`. Repo `0551553245/sulaf-site-`; branch `store-checkout` = preview, `main` = live (deploy needs «انشر»).
-- SEO in place: title «كمبوتشا سُلاف | كمبوتشا سعودية خالية من الكحول», meta description, canonical, Open Graph image 1200×630, JSON-LD (Organization, WebSite, 4 Products with AggregateOffer 12–19 SAR), robots.txt, sitemap.xml (/ and /policies).
+- SEO in place: title «كمبوتشا سُلاف | كمبوتشا سعودية خالية من الكحول», meta description, canonical, Open Graph image 1200×630, JSON-LD (Organization, WebSite, 4 Products with AggregateOffer 12–23 SAR), robots.txt, sitemap.xml (/ and /policies).
 - Hero is a scroll video (film.mp4) — the owner requires it unchanged. Speed work must not alter it.
 
 ## Tools (capabilities matrix — re-check each run)
