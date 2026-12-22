@@ -8,7 +8,7 @@ export const FREE_SHIPPING_FROM = 100;
 
 export const FLAVORS: Record<string, { ar: string; en: string }> = {
   grape: { ar: "عنب", en: "Grapes" },
-  gg: { ar: "عنب وزنجبيل", en: "Grapes & Ginger" },
+  orig: { ar: "النكهة الأصلية", en: "Original" },
   pine: { ar: "أناناس", en: "Pineapple" },
 };
 
