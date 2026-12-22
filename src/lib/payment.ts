@@ -4,7 +4,11 @@ import { orderSecret, rpc } from "@/lib/db";
 // Card payments use Moyasar's form in the browser with the publishable key, and
 // Moyasar's webhook tells us when an order is paid. The live secret key only works
 // from fixed IP addresses, which Vercel does not have, so it is not used anywhere.
-export const publishableKey = () => process.env.MOYASAR_PUBLISHABLE_KEY || "";
+// The publishable key is public by design (every customer's browser receives it).
+// The live one is used only on the live site; previews need a pk_test_ key in Vercel.
+const LIVE_KEY = "pk_live_KrfR1KJrdgXDiT6vor5x4CphJHG1n3js5aErxVNq";
+export const publishableKey = () =>
+  process.env.MOYASAR_PUBLISHABLE_KEY || (process.env.VERCEL_ENV === "production" ? LIVE_KEY : "");
 const webhookSecret = () => process.env.MOYASAR_WEBHOOK_SECRET || "";
 
 // All three are needed to take a payment and record it; otherwise orders go to WhatsApp.
