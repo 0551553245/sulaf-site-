@@ -1,5 +1,5 @@
 import { NextResponse } from "next/server";
-import { cleanLines, clip, describe } from "@/lib/shop";
+import { cleanLines, clip, describe, totals } from "@/lib/shop";
 import { DbError, OrderTotals, rpc } from "@/lib/db";
 import { ORDER_COOKIE, packOrder, paymentsEnabled } from "@/lib/payment";
 
@@ -29,6 +29,7 @@ export async function POST(req: Request) {
 
   const payload = {
     items: lines,
+    packs: true, // price by pack of 6 in create_order
     name,
     phone,
     city: clip(body.city, 60),
@@ -56,6 +57,13 @@ export async function POST(req: Request) {
       console.error("create_order failed", e instanceof DbError ? e.body : e);
       return NextResponse.json({ error: "order_failed" }, { status: 502 });
     }
+  }
+
+  // The database sets the charged total. Stop if it disagrees with the pack prices.
+  const expected = totals(lines);
+  if (!order || Number(order.subtotal) !== expected.subtotal || Number(order.total) !== expected.total) {
+    console.error("order total mismatch", order, expected);
+    return NextResponse.json({ error: "order_failed" }, { status: 502 });
   }
 
   if (channel === "whatsapp") {
