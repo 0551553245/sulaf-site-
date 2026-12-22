@@ -7,3 +7,6 @@ C5,2026-12-05,/ + /api/payment/return,GA4 events,page_view only,add_to_cart; beg
 C6,2026-12-22,/business + /en/business,new pages,-,"B2B supply page (AR/EN), Service schema, WhatsApp quote button",no page for wholesale searches; B2B is the main focus,preview only; waiting «انشر»,local 200 + valid JSON-LD,git revert,,
 C7,2026-12-22,/faq + /en/faq,new pages,-,"10 questions from confirmed facts (AR/EN), FAQPage schema",question searches had no page,preview only; waiting «انشر»,local 200 + valid JSON-LD,git revert,,
 C8,2026-12-22,sitemap.xml,urls,2 URLs,6 URLs,list the new pages,preview only; waiting «انشر»,local 200,git revert,,
+C9,2026-12-22,/,title + meta description,flavor list title,order online + delivery to all cities; from 72 SAR,buying intent; brand first,preview only; waiting «انشر»,local check,git revert,,
+C10,2026-12-22,/,H1,سُلاف,سُلاف كمبوتشا، على مهل. (same look),H1 now contains كمبوتشا (backlog B2),preview only; waiting «انشر»,local screenshot,git revert,,
+C11,2026-12-22,/,footer links,policies only,+ /business + /faq,crawl paths to new pages,preview only; waiting «انشر»,local check AR/EN,git revert,,
