@@ -1,6 +1,7 @@
 import { NextResponse } from "next/server";
-import { MOYASAR_API, SITE_URL, cleanLines, clip, describe, sign } from "@/lib/shop";
-import { DbError, OrderTotals, orderSecret, rpc } from "@/lib/db";
+import { cleanLines, clip, describe } from "@/lib/shop";
+import { DbError, OrderTotals, rpc } from "@/lib/db";
+import { ORDER_COOKIE, packOrder, paymentsEnabled } from "@/lib/payment";
 
 export const runtime = "nodejs";
 export const dynamic = "force-dynamic";
@@ -22,8 +23,7 @@ export async function POST(req: Request) {
     return NextResponse.json({ error: "invalid_order" }, { status: 400 });
   }
 
-  const moyasar = process.env.MOYASAR_SECRET_KEY;
-  const channel = moyasar ? "online" : "whatsapp";
+  const channel = paymentsEnabled() ? "online" : "whatsapp";
   // A signed-in customer's token links the order to their account.
   const userToken = (req.headers.get("authorization") || "").replace(/^Bearer\s+/i, "") || null;
 
@@ -62,49 +62,8 @@ export async function POST(req: Request) {
     return NextResponse.json({ whatsapp: true, ...order });
   }
 
-  const metadata: Record<string, string> = {
-    order_ref: order.ref,
-    items: clip(describe(lines, "ar"), 250),
-    name,
-    phone,
-    city: payload.city,
-    address,
-    location: payload.location,
-    lang,
-  };
-  for (const k of Object.keys(metadata)) if (!metadata[k]) delete metadata[k];
-
-  const res = await fetch(`${MOYASAR_API}/invoices`, {
-    method: "POST",
-    headers: { Authorization: "Basic " + Buffer.from(moyasar + ":").toString("base64"), "Content-Type": "application/json" },
-    body: JSON.stringify({
-      amount: order.total * 100, // halalas
-      currency: "SAR",
-      description: `سُلاف ${order.ref}: ${describe(lines, "ar")}`.slice(0, 250),
-      success_url: `${SITE_URL}/api/payment/return`,
-      back_url: `${SITE_URL}/`,
-      metadata,
-    }),
-  });
-  const inv = await res.json().catch(() => null);
-  if (!res.ok || !inv?.id || !inv?.url) {
-    console.error("moyasar invoice failed", res.status, inv);
-    return NextResponse.json({ error: "gateway_error" }, { status: 502 });
-  }
-
-  try {
-    await rpc("attach_invoice", { p_ref: order.ref, p_invoice: String(inv.id), p_secret: orderSecret() });
-  } catch (e) {
-    console.error("attach_invoice failed (is ORDER_SECRET set?)", e instanceof DbError ? e.body : e);
-  }
-
-  const out = NextResponse.json({ url: inv.url });
-  out.cookies.set("sulaf_order", sign(String(inv.id)), {
-    httpOnly: true,
-    secure: true,
-    sameSite: "lax",
-    path: "/",
-    maxAge: 60 * 60 * 24,
-  });
+  const out = NextResponse.json({ url: "/pay" });
+  const value = packOrder({ ref: order.ref, halalas: Math.round(order.total * 100), lang, items: clip(describe(lines, lang), 300) });
+  out.cookies.set(ORDER_COOKIE, value, { httpOnly: true, secure: true, sameSite: "lax", path: "/", maxAge: 60 * 60 * 24 });
   return out;
 }
