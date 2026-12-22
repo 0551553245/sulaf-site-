@@ -1,6 +1,6 @@
 import { NextResponse } from "next/server";
 import { DbError, orderSecret, rpc } from "@/lib/db";
-import { amountSigOk, isLive, webhookTokenOk } from "@/lib/payment";
+import { amountSigOk, isLive, isPaid, webhookTokenOk } from "@/lib/payment";
 
 export const runtime = "nodejs";
 export const dynamic = "force-dynamic";
@@ -41,7 +41,13 @@ export async function POST(req: Request) {
 
   try {
     await rpc("attach_invoice", { p_ref: ref, p_invoice: p.id, p_secret: orderSecret() });
-    await rpc("mark_invoice", { p_invoice: p.id, p_paid: true, p_secret: orderSecret() });
+    const marked = await rpc<string | null>("mark_invoice", { p_invoice: p.id, p_paid: true, p_secret: orderSecret() });
+    // Null means a repeated notice, a second payment for the same order, or an order we do not have.
+    if (!marked) {
+      const known = await isPaid(ref);
+      console.error(known ? "payment notice for an already paid order (check for a double payment)" : "paid order not found", ref, p.id);
+      if (!known) return NextResponse.json({ error: "order_not_found" }, { status: 500 });
+    }
   } catch (e) {
     console.error("recording payment failed", ref, p.id, errBody(e));
     return NextResponse.json({ error: "db" }, { status: 500 });
