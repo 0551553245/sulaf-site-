@@ -7,8 +7,8 @@
 |---|---|
 | Brand | سُلاف / Sulaf |
 | WhatsApp (orders) | 0552228689, international format `966552228689`, link `https://wa.me/966552228689` |
-| VAT number (الرقم الضريبي) | 310173271100003 |
-| Commercial registration (السجل التجاري) | 7002315484 |
+| VAT number (الرقم الضريبي) | 315217044800003 |
+| Commercial registration (السجل التجاري) | 7055745124 |
 | Year | 2026 |
 
 ## Flavors

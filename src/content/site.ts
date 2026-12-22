@@ -2,8 +2,8 @@
 export const business = {
   whatsappLocal: "0552228689",
   whatsappIntl: "966552228689",
-  vat: "310173271100003",
-  cr: "7002315484",
+  vat: "315217044800003",
+  cr: "7055745124",
   year: 2026,
   domain: "sulav.co",
   /** [TBD: Instagram handle] */
